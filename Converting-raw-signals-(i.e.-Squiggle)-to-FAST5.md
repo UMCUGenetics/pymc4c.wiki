@@ -10,10 +10,9 @@ For configs (i.e. <cfg_name>) the following options can be used:
 * **Ligation Sequencing Kit 2D (SQK-LSK208, R9.4):** 
 
     * FLO-MIN106_LSK208_linear.cfg
- 
-
-* FLO-MIN106_LSK208_2d.cfg
-* FLO-MIN106_LSK208_tc.cfg
-* FLO-MIN106_LSK108_linear.cfg
-* FLO-MIN106_RAD001_linear.cfg
-* FLO-MIN106_RAD002_linear.cfg
+    * FLO-MIN106_LSK208_tc.cfg
+    * FLO-MIN106_LSK208_2d.cfg
+* **Rapid Sequencing Kit (SQK-RAD001):**
+    * FLO-MIN106_RAD001_linear.cfg
+* **Rapid Sequencing Kit (SQK-RAD002):**
+    * FLO-MIN106_RAD002_linear.cfg
