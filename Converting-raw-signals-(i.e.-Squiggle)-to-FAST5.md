@@ -1,7 +1,7 @@
 The officially supported tool for converting squiggle signals to FAST5 reads is "albacore". Use the following command to perform this conversion:
 
 ```bash
-qsub -t 1-<(#batch_dir)+1> basecall.sh <input_dir> <output_dir> <cfg_name>
+qsub -j oe -t 1-<(#batch_dir)+1> basecall.sh <input_dir> <output_dir> <cfg_name>
 ```
 
 For configs (i.e. <cfg_name>) the following options can be used:
