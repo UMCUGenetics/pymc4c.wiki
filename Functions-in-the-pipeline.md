@@ -1,7 +1,7 @@
 
 Step | From | To | Meaning
 ---|---|---|---
-refrestr     | settings.ini, reference.fa | refstr.npz | Determine restriction site coordinates on reference by their sequences.
+refrestr     | settings.ini, reference.fa | refstr.npz | Determine restriction site coordinates on the reference genome by their sequences.
 makeprimerfa | settings.ini | primer.fa | Creates a fasta with primer information. This fa file is required for cleavereads later on, although it is only directly used by bowtie2.
 splitfq      | sample.fa | sample_#.block.fa, sample_#.block.fq | Distributes reads over various fasta and equivalent fastq files of similar size for parallel processing. This is implemented in an awk script. The # here is replaced by the index of the block. Any # from this point on in the pipeline refers back to this index.
 cleavereads  | settings.ini, sample_#.block.sam, sample_#.block.fq | sample_#.splitpr.fq | Cleave reads by primer sequences. Basically determines proper circles from a long read that may have multiple circles stuck together, and splits them back into sensible circles again. The .sam file is created by bowtie2, and should contain mapping information of primers as created by makeprimerfa and the reads they mapped to, which are defined in the .fq file.
