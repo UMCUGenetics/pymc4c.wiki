@@ -1,0 +1,11 @@
+
+Step | From | To | Meaning
+---|---|---|---
+refrestr     | settings.ini, reference.fa | refstr.npz | Determine restriction site coordinates on reference by their sequences.
+makeprimerfa | settings.ini | primer.fa | Creates a fasta with primer information. This fa file is required for cleavereads later on, although it is only directly used by bowtie2.
+splitfq      | sample.fa | sample_#.block.fa, sample_#.block.fq | Distributes reads over various fasta and equivalent fastq files of similar size for parallel processing. This is implemented in an awk script. The # here is replaced by the index of the block. Any # from this point on in the pipeline refers back to this index.
+cleavereads  | settings.ini, sample_#.block.sam, sample_#.block.fq | sample_#.splitpr.fq | Cleave reads by primer sequences. Basically determines proper circles from a long read that may have multiple circles stuck together, and splits them back into sensible circles again. The .sam file is created by bowtie2, and should contain mapping information of primers as created by makeprimerfa and the reads they mapped to, which are defined in the .fq file.
+splitreads   | settings.ini, sample_#.$SOURCE.fq | sample_#.splitre.fq | Split reads by restriction site sequences. Depending on whether or not you used cleavereads, $SOURCE is either splitpr or block. The output is used as input for BWA. As BWA supports multi-threading, you may concatenate all sample_#.splitre.fq into a single file (sample.splitre.fq) and use that as input for BWA.
+export       | sample.bwa.sam, refstr.npz | sample_export.npz | After mapping data and concatenating it (sample.splitre.fq) to the reference genome using BWA, this step puts the results into a Pandas Dataframe for further processing and visualisation.
+markdup      | sample_export.npz | sample_markdup.npz | Takes a Pandas Dataframe and adds a column that marks reads that are likely duplicates.
+flatten      | sample_markdup.npz | sample_flatten.npz | Mark within-circle-repeated-fragments in exported results. Should get rid of situations where a read repeatedly covers the same areas, skewing the final read depth per region.
